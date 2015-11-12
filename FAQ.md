@@ -1,0 +1,2 @@
+Why don't some runs work?
+ - Some seeds cause problems.  Ideally I would track down all of these bugs, but that's pretty non-trivial.  Typically you can try new seeds until one works.  It's not great, but it's the easiest solution.
