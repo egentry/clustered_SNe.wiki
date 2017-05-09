@@ -3,3 +3,5 @@ Why do some runs fail with errors?
  - Ideally I would like to track down all the bugs, but that's non-trivial. If you find a bug, please submit a PR!
 
 
+What do all these branches mean?
+ - See [Description of Branches](https://github.com/egentry/clustered_SNe/wiki/Description-of-Branches)
