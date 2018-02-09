@@ -23,7 +23,7 @@ From there, here's how you can get different movies:
  - you can get different subsets of the evolution by looking at the "_part_*" movies, instead of the combined "_all" movies. 
 
     - For "single" it's broken up into Sedov, thin shell/radiative, and 'should be merging into the ISM but 1D models can't really resolve that'.
-    - For "few" it's segmented roughly at each SN (although 2 happen basically at the same time).
+    - For "few" it's segmented at each SN.
     - For "many" it's segmented by "SNe still occurring" and "after all SNe occurred".
 
  - and there's both .mpeg and .mp4 because chrome/powerpoint/quicktime sometimes need different standards :(
