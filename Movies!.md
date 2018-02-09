@@ -13,7 +13,9 @@ Let me know if that doesn't work.
 
 **Where to get started:**
 
-To start off: animations/few_SNe/animated_gridded_all.mp4
+To start off: [animations/few_SNe/animated_gridded_all.mp4](https://www.dropbox.com/s/qagnfg615yjf12o/animated_gridded_all.mp4?dl=0)
+
+
 
 From there, here's how you can get different movies:
  - you can change directories between "few_SNe" (3 SNe), "single_SN" (1 SN), and "many_SNe" (uhh, 1000? I can double check if you want.)
