@@ -15,7 +15,7 @@ In particular, in Gasoline2 they base their turbulent diffusion prescription off
 
 ## Caveat:
 
-I'm currently a little confused. I thought the Shen, Wadsley and Stinson (2009) prescription was specifically supposed to avoid acting on spherically symmetric flows. But when I do the math for tensor, I find the norm to be non-zero, even for spherically symmetric flows. In particular, I find the velocity derivative tensor to be of the form `diag(dv/dr, 0, 0)`, when evaluating an arbitrary point and defining it to lie on the x-axis. (So the matrix for any other location should be similar.  When you make it trace-less you then get a shear tensor of the form `dv/dr * diag(2/3, -1/3, -1/3)`, which has magnitude `2/3 * (dv/dr)^2`. 
+I'm currently a little confused. I thought the Shen, Wadsley and Stinson (2009) prescription was specifically supposed to avoid acting on spherically symmetric flows. But when I do the math for tensor, I find the norm to be non-zero, even for spherically symmetric flows. In particular, I find the velocity derivative tensor to be of the form `diag(dv/dr, 0, 0)`, when evaluating an arbitrary point and defining it to lie on the x-axis. (So the matrix for any other location should be similar.  When you make it trace-less you then get a shear tensor of the form `dv/dr * diag(2/3, -1/3, -1/3)`, which has magnitude `sqrt(2/3) * dv/dr`. 
 
 This is convenient for me, but doesn't really pass the intuition-sniff-test. It doesn't seem like they simply wrote things wrong, but I'm still a little confused.
 
@@ -27,8 +27,8 @@ When you go through the math, you find that for a radially symmetric flow, evalu
 
 which has a norm-squared: 
 
-```|S| = 2/3 (dv/dr)^2```
- **NOTE:** In [Wadsley, Keller and Quinn (2017)](https://arxiv.org/abs/1707.03824), they _clearly_ define |S| to have units of [S_ij]^2 (see section 2.4, just above equation 25).  But that doesn't match the dimensional analysis of `d_i = C |S| h^2` in section 2.5 of the same paper.  So I'll assume that when they say `|S|` they really mean the [[Frobenius](https://en.wikipedia.org/wiki/Matrix_norm#Frobenius_norm)] norm, not the norm-squared. 
+```|S| = sqrt(2/3) * dv/dr```
+ **NOTE:** In [Wadsley, Keller and Quinn (2017)](https://arxiv.org/abs/1707.03824), they _clearly_ define |S| to have units of [S_ij]^2 (see section 2.4, just above equation 25).  But that doesn't match the dimensional analysis of `d_i = C |S| h^2` in section 2.5 of the same paper.  So I'll assume that when they say `|S|` they really mean the [[Frobenius](https://en.wikipedia.org/wiki/Matrix_norm#Frobenius_norm)] norm, not the norm-squared. I've already made the appropriate changes within this document.
 
 
 This makes it easy to find the diffusion coefficient:
