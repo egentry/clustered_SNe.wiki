@@ -2,6 +2,8 @@
 
 I want to implement a subgrid model of turbulent diffusion, which can be tuned so that my 1D simulations give similar results as my 3D simulations.
 
+**Note:** I have more of the math written up within a notebook (which is easier to latex in than these wiki pages). Unfortunately it isn't pushed to the repo, because it's a pain to change branches and keep having my notebooks disappear. If you are me, then look for `turbulent diffusion write up.ipynb` in the `analysis` dir. If you aren't me, send me an email, and I'd be more than happy to dropbox you a link.
+
 # Relevant Papers
 I'm most primarily basing this off the Gasoline collaboration works:
  * [The original Gasoline paper](http://adsabs.harvard.edu/cgi-bin/bib_query?arXiv:astro-ph/0303521)
