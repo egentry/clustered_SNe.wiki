@@ -28,15 +28,31 @@ When you go through the math, you find that for a radially symmetric flow, evalu
 which has a norm-squared: 
 
 ```|S| = 2/3 (dv/dr)^2```
+ **NOTE:** In [Wadsley, Keller and Quinn (2017)](https://arxiv.org/abs/1707.03824), they _clearly_ define |S| to have units of [S_ij]^2 (see section 2.4, just above equation 25).  But that doesn't match the dimensional analysis of `d_i = C |S| h^2` in section 2.5 of the same paper.  So I'll assume that when they say `|S|` they really mean the [[Frobenius](https://en.wikipedia.org/wiki/Matrix_norm#Frobenius_norm)] norm, not the norm-squared. 
+
 
 This makes it easy to find the diffusion coefficient:
 
 ```D = C |S| h^2``` (Shen, Wadsley, Stinson 2010; equation 6)
 
-for arbitrary constant C (typically 0.05-0.1, Shen, Wadsley, Stinson 2010, but we'll tune it for our uses), and cell spacing `h`.
+for arbitrary constant C (originally suggested as 0.05-0.1, Shen, Wadsley, Stinson 2010; chosen as 0.03 as a default in [Gasoline2]((http://adsabs.harvard.edu/abs/2017arXiv170703824W)); but we'll tune it for our own use), and cell spacing `h`.
 
 From there the diffusion law is relatively simple (Shen, Wadsley, Stinson 2010; equation 6, again):
 
 ``` dA/dt = ∇(D ∇A) ```
 
 for fluid scalar A (such as metal content or internal energy).
+
+
+# How to combine it with conduction
+
+So now we have unsaturated conduction, saturated conduction and turbulent diffusion. How do we combine them?
+
+Combining the conductions is already solved; we take the appropriate `min` operator on the flux.  But what about turbulent diffusion? We certainly _don't_ want to take a `min` operator. If the gas is static, but with a temperature differential, we still want conduction to operate, even though turbulent diffusion will be 0. So on the other hand we could take the `max` operator (which can be approximated simply by adding the fluxes).  I don't see a problem with just adding the fluxes, especially since we're just tuning `C`. I'll plan on doing that, but I'll also check with Mark to get his thoughts. 
+
+So I'll just add the fluxes. And since it's a diffusion-flavored equation, I might as well add it into the implicit solver. I _think_ I can just add the two linearized matrices together (but not the identity component?), and that should be it.
+
+# What needs to be done:
+1. Write out these equations in a linearized form. 
+2. Translate into implicit matrix components
+3. Implement to code, **after** I figure out what's going on with cooling + physical conduction.
