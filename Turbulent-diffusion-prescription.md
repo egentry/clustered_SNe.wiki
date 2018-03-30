@@ -12,4 +12,6 @@ In particular, in Gasoline2 they base their turbulent diffusion prescription off
  * and to a smaller extent [Cullen and Dehnen 2010](http://adsabs.harvard.edu/abs/2010MNRAS.408..669C), although that was more for their shock finding + artificial viscosity, not their turbulent diffusion
 
 # Approach
-Unfortunately I can't directly implement the Shen, Wadsley and Stinson (2009) prescription, as it is designed to be zero for spherically symmetric flows. 
+**Note**: I'm currently a little confused. I thought the Shen, Wadsley and Stinson (2009) prescription was specifically supposed to avoid acting on spherically symmetric flows. But when I do the math for tensor, I find the norm to be non-zero, even for spherically symmetric flows. In particular, I find the velocity derivative tensor to be of the form `diag(dv/dr, 0, 0)`, when evaluating an arbitrary point and defining it to lie on the x-axis. (So the matrix for any other location should be similar.  When you make it trace-less you then get a shear tensor of the form `dv/dr * diag(2/3, -1/3, -1/3)`, which has magnitude `2/3 * (dv/dr)^2`. 
+
+This is convenient for me, but doesn't really pass the intuition-sniff-test. Maybe they simply wrote things wrong. 
